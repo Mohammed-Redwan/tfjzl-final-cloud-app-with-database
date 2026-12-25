@@ -10,6 +10,24 @@
 - in the browser enter localhost:8000 
 - exit the terminal or press Ctrl + C to stop django server. 
 
+***How to deploy on a VPS***
+- I used AWS EC2 (t3.micro) with Ubuntu 26.04
+- connect to the server using ssh -i my-key.pem ubuntu@SERVER_IP
+- install Git, Docker and Nginx using sudo apt update && sudo apt install -y git docker.io nginx
+- check the installation using git --version and sudo docker --version
+- clone the repo using git clone REPO_URL then cd into the folder that has the Dockerfile
+- add the server IP to ALLOWED_HOSTS in myproject/settings.py
+- build the image using sudo docker build -t operating-system-lab .
+- run the container using sudo docker run -d --name mysite --restart unless-stopped -p 127.0.0.1:8000:8000 operating-system-lab
+- in the Nginx config, forward port 80 to the container using proxy_pass http://127.0.0.1:8000; and proxy_set_header Host $host;
+- open port 80 (HTTP) in the EC2 security group
+- in the browser enter http://SERVER_IP
+
+***Production URL***
+- http://13.60.195.178
+
+***Docker Hub image***
+- mohammedredwan/operating_system_lab:latest
 
 **General Notes**
 
